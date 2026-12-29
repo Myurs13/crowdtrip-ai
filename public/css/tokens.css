@@ -1,0 +1,124 @@
+/* ============================================================================
+   CrowdTrip AI — Design Tokens
+   Combines Cinematic Dark 3D Map (Ref 1) + Premium Flight Booking UI (Ref 2)
+   ============================================================================ */
+
+:root {
+  /* Brand Palette */
+  --bg: #080B12;
+  --bg-secondary: #111827;
+  --bg-elevated: #171E2B;
+  --bg-elevated-hover: #1E2738;
+  --bg-glass: rgba(14, 19, 30, 0.78);
+  --bg-glass-strong: rgba(11, 15, 24, 0.90);
+
+  --blue: #3478F6;
+  --blue-soft: rgba(52, 120, 246, 0.16);
+  --lime: #D7FF45;
+  --lime-soft: rgba(215, 255, 69, 0.14);
+  --purple: #9875FF;
+  --purple-soft: rgba(152, 117, 255, 0.16);
+
+  --text: #FFFFFF;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Shadows */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.62);
+  --glow-lime: 0 0 20px rgba(215, 255, 69, 0.35);
+  --glow-blue: 0 0 24px rgba(52, 120, 246, 0.35);
+  --glow-purple: 0 0 28px rgba(152, 117, 255, 0.32);
+
+  /* Layout Dimensions */
+  --sidebar-w: 240px;
+  --right-panel-w: 344px;
+  --topbar-h: 68px;
+  --bottomnav-h: 66px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+
+/* Custom dark scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* Boot loader */
+.boot-loader {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 40%, #121c33 0%, #080B12 70%);
+}
+.boot-mark { position: relative; width: 52px; height: 52px; display: grid; place-items: center; }
+.boot-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid transparent; border-top-color: var(--lime); border-right-color: var(--blue);
+  animation: spin 1s linear infinite;
+}
+.boot-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--lime); box-shadow: var(--glow-lime); }
+.boot-title { font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+.boot-title span { color: var(--lime); }
+.boot-loader p { color: var(--text-secondary); font-size: 13px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+.fade-in { animation: fadeUp 0.35s var(--ease) both; }

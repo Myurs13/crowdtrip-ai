@@ -1,0 +1,23 @@
+# Environment & Secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database & uploads
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/uploads/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Vercel & OS artifacts
+.vercel/
+.DS_Store
+Thumbs.db
