@@ -11,6 +11,7 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -58,8 +59,23 @@ def _ensure_local_server() -> int:
 
 
 class handler(BaseHTTPRequestHandler):
+    def _resolve_target_path(self) -> str:
+        parts = urlsplit(self.path)
+        params = parse_qsl(parts.query, keep_blank_values=True)
+        override = None
+        kept: list[tuple[str, str]] = []
+        for k, v in params:
+            if k == "__path" and override is None:
+                override = v
+            else:
+                kept.append((k, v))
+        target = override if override else parts.path
+        qs = urlencode(kept)
+        return f"{target}?{qs}" if qs else target
+
     def _proxy(self, method: str) -> None:
         port = _ensure_local_server()
+        target_path = self._resolve_target_path()
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length) if length > 0 else None
         fwd_headers = {
@@ -68,7 +84,7 @@ class handler(BaseHTTPRequestHandler):
         }
         conn = http.client.HTTPConnection("127.0.0.1", port, timeout=25)
         try:
-            conn.request(method, self.path, body=body, headers=fwd_headers)
+            conn.request(method, target_path, body=body, headers=fwd_headers)
             resp = conn.getresponse()
             data = resp.read()
             self.send_response(resp.status)
